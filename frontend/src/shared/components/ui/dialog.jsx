@@ -3,7 +3,7 @@ import { cn } from "cn"
 import { XIcon } from "lucide-react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
-import { Button } from "@/shared/components/ui/button"
+import { Button } from "../ui/button"
 
 function Dialog({
   ...props

@@ -8,7 +8,7 @@ A responsive social feed inspired by the TaskPlanet Social page. It includes ema
 2. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and a private `JWT_SECRET`.
 3. In `backend/`, run `npm install` and then `npm run dev`.
 4. In a second terminal, open `frontend/`, run `npm install`, then `npm run dev`.
-5. The Vite app uses port 5173 and the API uses port 4000.
+5. The Vite app uses port 5174 and the API uses port 4000.
 
 Set `VITE_API_URL` in the frontend environment when the API is hosted at a different URL. Set `CLIENT_ORIGIN` in the backend environment to the deployed frontend origin.
 

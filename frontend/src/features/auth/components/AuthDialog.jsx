@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Compass, X } from 'lucide-react';
-import { Button, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from '../../../shared/components/ui.jsx';
+import { Button } from '../../../shared/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../../shared/components/ui/dialog';
+import { Input } from '../../../shared/components/ui/input';
+import { Label } from '../../../shared/components/ui/label';
 import { useAuth } from '../hooks/useAuth.js';
 
 export default function AuthDialog({ open, onOpenChange, initialMode = 'login' }) {
@@ -27,19 +29,21 @@ export default function AuthDialog({ open, onOpenChange, initialMode = 'login' }
     finally { setBusy(false); }
   };
 
-  return <DialogRoot open={open} onOpenChange={onOpenChange}>
-    <DialogPortal><DialogOverlay /><DialogContent>
-      <div className="auth-top"><span className="auth-mark"><Compass size={19} /></span><DialogClose className="dialog-close" aria-label="Close"><X size={18} /></DialogClose></div>
-      <DialogTitle>{mode === 'login' ? 'Welcome back' : 'Join the community'}</DialogTitle>
-      <DialogDescription>{mode === 'login' ? 'Sign in to share a post and join the conversation.' : 'Create an account to share moments with the community.'}</DialogDescription>
-      <form className="auth-form" onSubmit={submit}>
-        {mode === 'signup' && <label>Your name<input name="name" placeholder="Name" autoComplete="name" maxLength={60} required /></label>}
-        <label>Email<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
-        <label>Password<input name="password" type="password" placeholder="At least 8 characters" minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required /></label>
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <Button type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</Button>
+  return <Dialog open={open} onOpenChange={onOpenChange}>
+    <DialogContent className="gap-6 rounded-2xl border-border bg-card p-0 sm:max-w-md">
+      <DialogHeader className="gap-2 border-b border-border px-6 pb-5 pt-6 text-left">
+        <div className="mb-2 grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">TP</div>
+        <DialogTitle className="font-sans text-2xl font-medium tracking-normal">{mode === 'login' ? 'Welcome back' : 'Join TaskPlanet'}</DialogTitle>
+        <DialogDescription>{mode === 'login' ? 'Sign in to share a post and join the conversation.' : 'Create an account to share moments with the community.'}</DialogDescription>
+      </DialogHeader>
+      <form className="grid gap-4 px-6 pb-2" onSubmit={submit}>
+        {mode === 'signup' && <div className="grid gap-2"><Label htmlFor="auth-name">Your name</Label><Input id="auth-name" name="name" placeholder="Name" autoComplete="name" maxLength={60} required /></div>}
+        <div className="grid gap-2"><Label htmlFor="auth-email">Email</Label><Input id="auth-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></div>
+        <div className="grid gap-2"><Label htmlFor="auth-password">Password</Label><Input id="auth-password" name="password" type="password" placeholder="At least 8 characters" minLength={8} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required /></div>
+        {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
+        <Button className="mt-1 h-10 w-full" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</Button>
       </form>
-      <div className="auth-switch">{mode === 'login' ? 'New to TaskPlanet?' : 'Already have an account?'} <button type="button" onClick={() => { setError(''); setMode(mode === 'login' ? 'signup' : 'login'); }}>{mode === 'login' ? 'Create an account' : 'Sign in'}</button></div>
-    </DialogContent></DialogPortal>
-  </DialogRoot>;
+      <div className="border-t border-border px-6 py-4 text-center text-sm text-muted-foreground">{mode === 'login' ? 'New to TaskPlanet?' : 'Already have an account?'} <Button type="button" variant="link" className="h-auto px-1 py-0 font-medium" onClick={() => { setError(''); setMode(mode === 'login' ? 'signup' : 'login'); }}>{mode === 'login' ? 'Create an account' : 'Sign in'}</Button></div>
+    </DialogContent>
+  </Dialog>;
 }
