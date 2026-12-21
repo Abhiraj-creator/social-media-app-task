@@ -12,7 +12,7 @@ A responsive social feed inspired by the TaskPlanet Social page. It includes ema
 
 ## Deploy on Render
 
-The root `render.yaml` deploys one Node web service. Render installs both projects, builds the React app into `frontend/dist`, and starts Express. Express serves the API under `/api` and the built frontend for browser routes.
+The root `render.yaml` deploys one Node web service. Render installs both projects, calls the backend `build` script to build React into `frontend/dist`, then starts Express. Express serves the API under `/api` and the built frontend for browser routes.
 
 Set `MONGODB_URI` to your MongoDB Atlas connection string when Render prompts for it. Render generates `JWT_SECRET` from the Blueprint. No separate frontend service or `VITE_API_URL` is needed.
 

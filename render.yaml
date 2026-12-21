@@ -3,7 +3,7 @@ services:
     name: taskplanet-social
     runtime: node
     plan: free
-    buildCommand: npm ci --prefix backend && npm ci --prefix frontend && npm --prefix frontend run build
+    buildCommand: npm ci --prefix backend && npm ci --prefix frontend && npm --prefix backend run build
     startCommand: npm --prefix backend start
     healthCheckPath: /api/health
     envVars:
