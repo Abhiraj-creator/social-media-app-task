@@ -14,9 +14,13 @@ app.use(express.json({ limit: "8mb" }));
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/posts", postRoutes);
-app.use("/api", (_req, res) => res.status(404).json({ message: "API route not found" }));
+app.use("/api", (_req, res) =>
+  res.status(404).json({ message: "API route not found" }),
+);
 app.use(express.static(frontendDist));
-app.get("/{*splat}", (_req, res) => res.sendFile(path.join(frontendDist, "index.html")));
+app.get("/{*splat}", (_req, res) =>
+  res.sendFile(path.join(frontendDist, "index.html")),
+);
 app.use(errorHandler);
 
 export default app;
