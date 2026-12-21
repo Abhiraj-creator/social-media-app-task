@@ -6,5 +6,10 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
-  server: { host: "0.0.0.0", port: 5174, strictPort: true },
+  server: {
+    host: "0.0.0.0",
+    port: 5174,
+    strictPort: true,
+    proxy: { "/api": { target: "http://localhost:4000", changeOrigin: true } },
+  },
 });

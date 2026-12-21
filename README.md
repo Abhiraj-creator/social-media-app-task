@@ -8,9 +8,13 @@ A responsive social feed inspired by the TaskPlanet Social page. It includes ema
 2. Copy `backend/.env.example` to `backend/.env` and set `MONGODB_URI` and a private `JWT_SECRET`.
 3. In `backend/`, run `npm install` and then `npm run dev`.
 4. In a second terminal, open `frontend/`, run `npm install`, then `npm run dev`.
-5. The Vite app uses port 5174 and the API uses port 4000.
+5. Open the Vite app at `http://localhost:5174`. Its `/api` requests proxy to Express on port 4000.
 
-Set `VITE_API_URL` in the frontend environment when the API is hosted at a different URL. Set `CLIENT_ORIGIN` in the backend environment to the deployed frontend origin.
+## Deploy on Render
+
+The root `render.yaml` deploys one Node web service. Render installs both projects, builds the React app into `frontend/dist`, and starts Express. Express serves the API under `/api` and the built frontend for browser routes.
+
+Set `MONGODB_URI` to your MongoDB Atlas connection string when Render prompts for it. Render generates `JWT_SECRET` from the Blueprint. No separate frontend service or `VITE_API_URL` is needed.
 
 ## Structure
 
@@ -27,7 +31,7 @@ Set `VITE_API_URL` in the frontend environment when the API is hosted at a diffe
 
 The MongoDB database uses two collections: `users` and `posts`. Comments are embedded in post documents.
 
-The frontend uses app-level routing and a feature-based structure. Authentication state lives in React Context; feed API calls are in the feed feature service. The small local UI layer uses Radix primitives and shadcn-style component patterns, with local design tokens so the app does not depend on Tailwind CSS.
+The frontend uses app-level routing, a feature-based structure, React Context for authentication, and generated shadcn/ui components styled with Tailwind CSS.
 
 ## Attribution
 
