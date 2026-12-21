@@ -3,3 +3,4 @@ frontend/dist
 backend/.env
 .env
 *.log
+submission-info.txt

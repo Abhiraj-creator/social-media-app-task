@@ -1,7 +1,5 @@
 import express from "express";
 import path from "node:path";
-import dotenv from "dotenv";
-dotenv.config();
 import { fileURLToPath } from "node:url";
 import authRoutes from "./routes/authRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
