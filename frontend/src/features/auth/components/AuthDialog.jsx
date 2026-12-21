@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Compass, X } from 'lucide-react';
 import { Button, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from '../../../shared/components/ui.jsx';
 import { useAuth } from '../hooks/useAuth.js';
@@ -8,6 +8,10 @@ export default function AuthDialog({ open, onOpenChange, initialMode = 'login' }
   const [mode, setMode] = useState(initialMode);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (open) { setMode(initialMode); setError(''); }
+  }, [open, initialMode]);
 
   const submit = async event => {
     event.preventDefault();

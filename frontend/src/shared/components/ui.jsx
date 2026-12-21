@@ -9,7 +9,6 @@ export function Card({ className = '', ...props }) {
 }
 
 export const DialogRoot = Dialog.Root;
-export const DialogTrigger = Dialog.Trigger;
 export const DialogPortal = Dialog.Portal;
 export const DialogOverlay = props => <Dialog.Overlay className="dialog-overlay" {...props} />;
 export const DialogContent = ({ className = '', ...props }) => <Dialog.Content className={`dialog-content ${className}`} {...props} />;

@@ -1,2 +1,110 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
-:root{font-family:'DM Sans',sans-serif;color:#252a31;background:#f5f6f7;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:400;--ink:#252a31;--sub:#737a83;--muted:#9aa0a8;--line:#e8eaed;--surface:#fff;--back:#f5f6f7;--blue:#176feb;--radius:16px;font-optical-sizing:auto}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #176feb55;outline-offset:2px}a{color:inherit;text-decoration:none}
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #f5f7fa;
+  --foreground: #17212f;
+  --card: #ffffff;
+  --card-foreground: #17212f;
+  --popover: #ffffff;
+  --popover-foreground: #17212f;
+  --primary: #176feb;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2f8;
+  --secondary-foreground: #243448;
+  --muted: #eef1f5;
+  --muted-foreground: #64748b;
+  --accent: #e9f1ff;
+  --accent-foreground: #174f9f;
+  --destructive: #c43d4a;
+  --border: #dfe5ed;
+  --input: #dfe5ed;
+  --ring: #176feb;
+  --chart-1: #176feb;
+  --chart-2: #e5a343;
+  --chart-3: #4d9b77;
+  --chart-4: #8c75b8;
+  --chart-5: #d5725f;
+  --sidebar: #edf1f6;
+  --sidebar-foreground: #17212f;
+  --sidebar-primary: #176feb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2ebf8;
+  --sidebar-accent-foreground: #174f9f;
+  --sidebar-border: #dfe5ed;
+  --sidebar-ring: #176feb;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121820;
+  --foreground: #e8eef7;
+  --card: #1a222c;
+  --card-foreground: #e8eef7;
+  --popover: #1a222c;
+  --popover-foreground: #e8eef7;
+  --primary: #77aaff;
+  --primary-foreground: #101925;
+  --secondary: #252f3b;
+  --secondary-foreground: #e8eef7;
+  --muted: #242e3a;
+  --muted-foreground: #a3afbf;
+  --accent: #25354b;
+  --accent-foreground: #a8caff;
+  --destructive: #f0747e;
+  --border: #303b49;
+  --input: #303b49;
+  --ring: #77aaff;
+  --sidebar: #18212b;
+  --sidebar-foreground: #e8eef7;
+  --sidebar-primary: #77aaff;
+  --sidebar-primary-foreground: #101925;
+  --sidebar-accent: #25354b;
+  --sidebar-accent-foreground: #a8caff;
+  --sidebar-border: #303b49;
+  --sidebar-ring: #77aaff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "DM Sans", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; background: var(--background); color: var(--foreground); }
+button, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
